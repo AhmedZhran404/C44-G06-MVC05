@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using GymManagmentBLL.ViewModels.SessionViewModels;
+using GymManagmentBLL.ViewModels.TrainerViewModels;
 using GymManagmentDAL.Entities;
 using System;
 using System.Collections.Generic;
@@ -25,6 +26,8 @@ namespace GymManagmentBLL
                 .ForMember(dest => dest.TrainerName , opt => opt.MapFrom(src => src.Trainer.Name))
                 .ForMember(dest => dest.AvailableSlots , opt => opt.Ignore());
 
+            CreateMap<Trainer , TrainerViewModel>();
+            CreateMap<Trainer , TrainerToUpdateViewModel>().ReverseMap();
             CreateMap<CreateSessionViewModel, Session>();
             CreateMap<UpdateSessionViewModel, Session>().ReverseMap();
             

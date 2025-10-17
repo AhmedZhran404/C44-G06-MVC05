@@ -25,6 +25,7 @@ namespace GymManagmentBLL.ViewModels.SessionViewModels
 
         public string Status
         {
+
             get
             {
                 if (StartDate > DateTime.Now)

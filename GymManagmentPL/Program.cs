@@ -1,4 +1,6 @@
 using GymManagmentBLL;
+using GymManagmentBLL.Services.Classes;
+using GymManagmentBLL.Services.Interfaces;
 using GymManagmentDAL.Data.DataSeed;
 using GymManagmentDAL.Data.GymDBContext;
 using GymManagmentDAL.Entities;
@@ -23,6 +25,8 @@ namespace GymManagmentPL
             });
 
 
+            builder.Services.AddScoped<ISessionRepository , SessionRepository>();
+            builder.Services.AddScoped<IAnalyticsService , AnayticsService>();
             builder.Services.AddScoped<IUnitOfWork , UnitOfWork>();
 
             builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfile()));
@@ -34,6 +38,12 @@ namespace GymManagmentPL
 
             var gymDbContext = scope.ServiceProvider.GetRequiredService<GymDbContext>();
 
+            var pendingMigration = gymDbContext.Database.GetPendingMigrations();
+
+            if(pendingMigration?.Any() ?? false)
+            {
+                gymDbContext.Database.Migrate();
+            }
             GymDataSeeding.SeedDate(gymDbContext);
 
             #endregion

@@ -91,7 +91,7 @@ namespace GymManagmentBLL.Services.Classes
             if (!IsValidDateRange(input.StartDate, input.EndDate))
                 return false;
 
-            mapper.Map<Session>(input);
+            mapper.Map(input , session);
 
             session.UpdatedAt = DateTime.Now;
 
@@ -144,7 +144,6 @@ namespace GymManagmentBLL.Services.Classes
             return startData < endData && startData > DateTime.UtcNow;
         }
 
-
         private bool IsSessionAvaliableForUpdate(Session session)
         {
             if(session is null)
@@ -181,17 +180,6 @@ namespace GymManagmentBLL.Services.Classes
 
             return true;
         }
-
-
-      
-
-
-
-
-
-
-
-
 
         #endregion
     }

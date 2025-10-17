@@ -14,6 +14,8 @@ namespace GymManagmentDAL.Data.DataSeed
     {
         public static bool SeedDate(GymDbContext context)
         {
+			
+
 			try
 			{
 				if(!context.Categories.Any())

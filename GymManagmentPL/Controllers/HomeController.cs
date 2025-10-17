@@ -1,32 +1,70 @@
-using System.Diagnostics;
-using GymManagmentPL.Models;
+﻿using GymManagmentBLL.Services.Interfaces;
+using GymManagmentDAL.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagmentPL.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly IAnalyticsService _analyticsService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(IAnalyticsService analyticsService)
         {
-            _logger = logger;
+            this._analyticsService = analyticsService;
         }
 
-        public IActionResult Index()
+        // ViewResult Action
+        public ViewResult Index()
         {
-            return View();
-        }
+            var analytics = _analyticsService.GetAnalyticsData();
+            
+            return View(analytics);
 
-        public IActionResult Privacy()
-        {
-            return View();
         }
+        
+        
+        
+        #region RetunTypeOfActions
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        /// JsonResult Action
+        ///public JsonResult Trainers()
+        ///{
+        ///    var Trainers = new List<Trainer>()
+        ///    {
+        ///        new Trainer() { Name = "Ahmed" , Phone = "01092837465" },
+        ///        new Trainer() { Name = "Mohamed" , Phone = "01092837465" },
+        ///        new Trainer() { Name = "Hamza" , Phone = "01092837465" },
+        ///    };
+        ///    return Json(Trainers);
+        ///}
+
+        /// RedirectResult Action
+        ///public RedirectResult Redirect()
+        ///{
+        ///    return Redirect("https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/controllers-and-routing/creating-an-action-cs");
+        ///}
+
+        /// ContentResult Action
+        ///public ContentResult Content()
+        ///{
+        ///    return Content("<h1>Hello From GymManagment System</h1>" , "text/html");
+        ///}
+
+        /// Dowenload File Action
+        ///public FileResult Dowenloadfile()
+        ///{
+        ///    var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "css", "Site.css");          
+        ///    var FileBytes = System.IO.File.ReadAllBytes(filePath);
+        ///    return File(FileBytes , "text/css" , "DowenloadedFile");
+        ///}
+
+        /// Empty Page 
+        ///public EmptyResult EmptyResult()
+        ///{
+        ///    return new EmptyResult();
+        ///}
+        /// We Use ActionResult ==> This Parent For All DateTypes [ViewResult , JsonResult , RedirectResult , ContentResult , FileResult , ..] 
+        #endregion
     }
 }
+ 

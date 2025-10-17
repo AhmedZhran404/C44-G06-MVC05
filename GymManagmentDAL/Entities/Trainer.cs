@@ -9,8 +9,7 @@ namespace GymManagmentDAL.Entities
 {
     public class Trainer : GymUser
     {
-        public int MyProperty { get; set; }
-
+      
         public Specialities Specialities { get; set; }
 
         public ICollection<Session> Sessions { get; set; } = null!;
