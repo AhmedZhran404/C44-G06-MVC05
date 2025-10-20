@@ -149,7 +149,7 @@ namespace GymManagmentDAL.Migrations
                         {
                             t.HasCheckConstraint("GymUserEmailConstrain", "Email Like '_%@_%._%'");
 
-                            t.HasCheckConstraint("GymUserPhoneConstrain", "Phone Like '01' and Phone Not Like '%[^0-9]%'");
+                            t.HasCheckConstraint("GymUserPhoneConstrain", "Phone LIKE '01%' AND Phone NOT LIKE '%[^0-9]%'");
                         });
                 });
 
@@ -294,9 +294,6 @@ namespace GymManagmentDAL.Migrations
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
-                    b.Property<int>("MyProperty")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -326,7 +323,7 @@ namespace GymManagmentDAL.Migrations
                             t.HasCheckConstraint("GymUserEmailConstrain", "Email Like '_%@_%._%'")
                                 .HasName("GymUserEmailConstrain1");
 
-                            t.HasCheckConstraint("GymUserPhoneConstrain", "Phone Like '01' and Phone Not Like '%[^0-9]%'")
+                            t.HasCheckConstraint("GymUserPhoneConstrain", "Phone LIKE '01%' AND Phone NOT LIKE '%[^0-9]%'")
                                 .HasName("GymUserPhoneConstrain1");
                         });
                 });

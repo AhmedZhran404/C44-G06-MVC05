@@ -26,6 +26,7 @@ namespace GymManagmentPL
 
 
             builder.Services.AddScoped<ISessionRepository , SessionRepository>();
+            builder.Services.AddScoped<IMemberService , MemberService>();
             builder.Services.AddScoped<IAnalyticsService , AnayticsService>();
             builder.Services.AddScoped<IUnitOfWork , UnitOfWork>();
 

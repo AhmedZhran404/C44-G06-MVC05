@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GymManagmentBLL.ViewModels.MemberViewModels
+namespace GymManagmentBLL.ViewModels
 {
     public class HealthRecordViewModel
     {

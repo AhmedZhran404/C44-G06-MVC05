@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using GymManagmentBLL.Services.Interfaces;
-using GymManagmentBLL.ViewModels.SessionViewModels;
-using GymManagmentBLL.ViewModels.TrainerViewModels;
+using GymManagmentBLL.ViewModels;
+using GymManagmentBLL.ViewModels;
 using GymManagmentDAL.Entities;
 using GymManagmentDAL.Repositories.Interfaces;
 using System;

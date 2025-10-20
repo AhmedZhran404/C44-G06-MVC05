@@ -6,10 +6,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GymManagmentBLL.ViewModels.MemberViewModels
+namespace GymManagmentBLL.ViewModels
 {
     public class MemberToUpdateViewModel
     {
+        public string Name { get; set; } = null!;
+        public string? photo { get; set; }
 
         [Required(ErrorMessage = "Name Is Email")]
         [EmailAddress(ErrorMessage = "Invalid Email Address")]

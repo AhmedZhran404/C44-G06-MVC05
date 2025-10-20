@@ -58,7 +58,10 @@ namespace GymManagmentDAL.Data.Configurations
             builder.ToTable(x =>
             {
                 x.HasCheckConstraint("GymUserEmailConstrain", "Email Like '_%@_%._%'");
-                x.HasCheckConstraint("GymUserPhoneConstrain", "Phone Like '01' and Phone Not Like '%[^0-9]%'");
+                //x.HasCheckConstraint("GymUserPhoneConstrain", "Phone Like '01' and Phone Not Like '%[^0-9]%'");
+
+                x.HasCheckConstraint("GymUserPhoneConstrain", "Phone LIKE '01%' AND Phone NOT LIKE '%[^0-9]%'");
+
             });
 
         }

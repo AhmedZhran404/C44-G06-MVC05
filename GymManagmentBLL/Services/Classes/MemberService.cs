@@ -1,5 +1,5 @@
 ﻿using GymManagmentBLL.Services.Interfaces;
-using GymManagmentBLL.ViewModels.MemberViewModels;
+using GymManagmentBLL.ViewModels;
 using GymManagmentDAL.Entities;
 using GymManagmentDAL.Repositories.Interfaces;
 using System;
@@ -154,20 +154,24 @@ namespace GymManagmentBLL.Services.Classes
         public bool UpdateMemberDetails(int memberId, MemberToUpdateViewModel model)
         {
            
+
+            var emailExists = _unitOfWork.GetRepository<Member>()
+                .GetAll(condition: X => X.Email == model.Email && X.Id != memberId);
+
+            var PhoneExists = _unitOfWork.GetRepository<Member>()
+                .GetAll(condition: X => X.Phone == model.Phone && X.Id != memberId);
+
+            if (emailExists.Any() || PhoneExists.Any()) return false;
+
+            
             var member = _unitOfWork.GetRepository<Member>().GetById(memberId);
             if (member is null) return false;
 
-            if (IsExistingEmail(model.Email) && IsExistingPhone(model.Phone))
-            {
-                return false;
-            }
-
-
             member.Email = model.Email;
             member.Phone = model.Phone;
-            member.Address.BuildingNumber = member.Address.BuildingNumber; 
-            member.Address.Street = member.Address.Street; 
-            member.Address.City = member.Address.City;
+            member.Address.BuildingNumber = model.BuildingNumber; 
+            member.Address.Street = model.Street; 
+            member.Address.City = model.City;
             member.UpdatedAt = DateTime.Now;
 
 
@@ -191,7 +195,8 @@ namespace GymManagmentBLL.Services.Classes
 
             var memberDetailsView = new MemberToUpdateViewModel
             {
-               
+                Name = member.Name,
+                photo = member.Photo,
                 Phone = member.Phone,
                 Email = member.Email,
                 BuildingNumber = member.Address.BuildingNumber,

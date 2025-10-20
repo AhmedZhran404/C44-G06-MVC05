@@ -1,4 +1,4 @@
-﻿using GymManagmentBLL.ViewModels.TrainerViewModels;
+﻿using GymManagmentBLL.ViewModels;
 using GymManagmentDAL.Entities;
 using System;
 using System.Collections.Generic;

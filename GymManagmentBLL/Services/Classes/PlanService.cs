@@ -1,5 +1,5 @@
 ﻿using GymManagmentBLL.Services.Interfaces;
-using GymManagmentBLL.ViewModels.PlamViewModels;
+using GymManagmentBLL.ViewModels;
 using GymManagmentDAL.Entities;
 using GymManagmentDAL.Repositories.Interfaces;
 using System;
